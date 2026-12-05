@@ -10,7 +10,6 @@ import create from './commands/create.js';
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 export async function run (args, stdout, stderr, {
-	name,
 	version
 })
 {
