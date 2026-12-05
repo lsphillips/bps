@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 - Rewritten the CLI where `crc-32` is now the only runtime dependency.
 - For the CLI, the short version flag changed from `-V` to `-v`; `--version` still works.
 
+### Fixed
+
+- The `bps.parse()` function now respects the byte offset and length of a `Uint8Array` or `Buffer` view, so it can parse a patch stored inside a larger buffer.
+
 ## 2.0.1 - 2024-02-25
 
 ### Fixed

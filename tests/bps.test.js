@@ -99,6 +99,38 @@ describe('bps', function ()
 			assert.equal(checksum, Patch.checksum);
 		});
 
+		it('should correctly parse a patch from a buffer subarray', async function ()
+		{
+			// Setup.
+			const data = await readFixtureAsBinary(Patch.file);
+			const buffer = Buffer.alloc(data.length + 16, 0xff);
+			buffer.set(data, 8);
+			const patch = buffer.subarray(8, data.length + 8);
+
+			// Act.
+			const {
+				instructions,
+				checksum
+			} = parse(patch);
+
+			// Assert IO sizes.
+			assert.equal(instructions.sourceSize, Patch.sourceSize);
+			assert.equal(instructions.targetSize, Patch.targetSize);
+
+			// Assert IO checksums.
+			assert.equal(instructions.sourceChecksum, Patch.sourceChecksum);
+			assert.equal(instructions.targetChecksum, Patch.targetChecksum);
+
+			// Assert actions.
+			assert.equal(instructions.actions.length, Patch.actions.length);
+
+			// Assert actions.
+			Patch.actions.forEach((action, i) => assert.deepEqual(instructions.actions[i], action));
+
+			// Assert patch checksum.
+			assert.equal(checksum, Patch.checksum);
+		});
+
 		it('should throw an error if the patch does not start with the correct BPS header', async function ()
 		{
 			// Setup.
