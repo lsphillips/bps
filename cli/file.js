@@ -20,7 +20,7 @@ export async function readBinaryFile (file)
 	{
 		const path = resolve(file);
 
-		throw new Error(`Could not read file ${file} (${path}), it may not exist or you do not have permissions to read it.`);
+		throw new Error(`Could not read ${path}. It may not exist or is not readable.`);
 	}
 }
 
@@ -40,6 +40,6 @@ export async function writeBinaryFile (file, data)
 	{
 		const path = resolve(file);
 
-		throw new Error(`Could not write to file ${file} (${path}), make sure you have the relevant permissions.`);
+		throw new Error(`Could not write to ${path}. Make sure you have the relevant permissions.`);
 	}
 }

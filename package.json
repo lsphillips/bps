@@ -1,7 +1,7 @@
 {
     "name" : "bps",
 
-    "version" : "2.0.1",
+    "version" : "3.0.0",
 
     "type" : "module",
 
@@ -31,16 +31,13 @@
 
     "dependencies" :
     {
-        "crc-32" : "1.2.2",
-        "commander" : "14.0.1"
+        "crc-32" : "1.2.2"
     },
 
     "devDependencies" :
     {
-        "eslint" : "9.36.0",
-        "eslint-config-protect-me-from-my-stupidity" : "16.0.0",
-        "rollup" : "4.50.1",
-        "@rollup/plugin-terser" : "0.4.4"
+        "oxlint" : "1.96.0",
+        "esbuild" : "0.28.2"
     },
 
     "main" : "bps.cjs",
@@ -74,18 +71,23 @@
 
     "scripts" :
     {
-        "test:lint" : "eslint \"**/*.js\"",
+        "test:lint" : "oxlint",
         "test:unit" : "node --test",
         "test" : "npm run test:lint && npm run test:unit",
-        "build" : "rollup --config",
+        "build" : "node build.js",
         "prepack" : "npm run test && npm run build"
+    },
+
+    "allowScripts" :
+    {
+        "esbuild" : true
     },
 
     "license" : "MIT",
 
     "engines" :
     {
-        "node" : ">=18.0.0"
+        "node" : ">=26.0.0"
     },
 
     "types" : "bps.d.ts"

@@ -1,0 +1,11 @@
+Usage: bps create [options] <source> <target> <output>
+
+Creates a patch from a source and a desired target.
+
+Arguments:
+  source      the source file
+  target      the target file
+  output      the location to write the patch to
+
+Options:
+  -h, --help  display help for command

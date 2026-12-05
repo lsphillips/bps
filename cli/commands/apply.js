@@ -1,11 +1,11 @@
 import {
+	parseArgs
+} from 'node:util';
+import manual from './manuals/apply.txt' with { type : 'text' };
+import {
 	readBinaryFile,
 	writeBinaryFile
 } from '../file.js';
-import {
-	printError,
-	printSuccess
-} from '../output.js';
 import {
 	parse,
 	apply
@@ -13,27 +13,45 @@ import {
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-export default async function applyPatchFile (patch, source, output)
+export default async function applyPatchFile (args, terminal)
 {
-	try
+	const {
+		values,
+		positionals
+	} = parseArgs({
+		args,
+		options : {
+			help : {
+				type : 'boolean',
+				short : 'h',
+			}
+		},
+		strict : true,
+		allowPositionals : true
+	});
+
+	if (values.help)
 	{
-		const {
-			instructions
-		} = parse(
-			await readBinaryFile(patch)
-		);
+		terminal.out(manual);
 
-		const result = apply(
-			instructions,
-			await readBinaryFile(source)
-		);
-
-		await writeBinaryFile(output, result);
-
-		printSuccess('Patch was applied successfully.');
+		return 0;
 	}
-	catch (error)
-	{
-		printError(error);
-	}
+
+	const [patch, source, output] = positionals;
+
+	const {
+		instructions
+	} = parse(
+		await readBinaryFile(patch)
+	);
+
+	const result = apply(
+		instructions, await readBinaryFile(source)
+	);
+
+	await writeBinaryFile(output, result);
+
+	terminal.log('Patch was applied successfully.');
+
+	return 0;
 }

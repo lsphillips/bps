@@ -1,0 +1,11 @@
+Usage: bps apply [options] <patch> <source> <output>
+
+Applies a patch to a file
+
+Arguments:
+  patch       the patch file to apply
+  source      the source file to patch
+  output      the location to write the patched file to
+
+Options:
+  -h, --help  display help for command

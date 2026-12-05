@@ -1,0 +1,9 @@
+Usage: bps verify [options] <patch>
+
+Verifies a patch file
+
+Arguments:
+  patch       the patch file to read
+
+Options:
+  -h, --help  display help for command

@@ -2,6 +2,14 @@
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.0 - 2026-12-05
+
+### Changed
+
+- Updated the minimum required Node.js version to `26`.
+- Rewritten the CLI where `crc-32` is now the only runtime dependency.
+- For the CLI, the short version flag changed from `-V` to `-v`; `--version` still works.
+
 ## 2.0.1 - 2024-02-25
 
 ### Fixed
@@ -29,7 +37,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
     patchChecksum : 0
   }
   ```
-  You will instead recieve an object with this structure:
+  You will instead receive an object with this structure:
   ```
   {
     instructions : {
@@ -42,7 +50,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
     checksum : 0
   }
   ```
-- The `bps.patch()` function no longer takes the entire patch previously returned by `bps.parse()` but instead just the instruction set.
+- The `bps.apply()` function no longer takes the entire patch previously returned by `bps.parse()` but instead just the instruction set.
 
 ## 1.0.0 - 2024-02-02
 

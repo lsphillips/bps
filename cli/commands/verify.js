@@ -1,7 +1,7 @@
 import {
-	printError,
-	printSuccess
-} from '../output.js';
+	parseArgs
+} from 'node:util';
+import manual from './manuals/verify.txt' with { type : 'text' };
 import {
 	readBinaryFile
 } from '../file.js';
@@ -11,20 +11,37 @@ import {
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-export default async function verifyPatchFile (patch)
+export default async function verifyPatchFile (args, terminal)
 {
-	try
-	{
-		const {
-			checksum
-		} = parse(
-			await readBinaryFile(patch)
-		);
+	const {
+		values,
+		positionals
+	} = parseArgs({
+		args,
+		options : {
+			help : {
+				type : 'boolean',
+				short : 'h',
+			}
+		},
+		strict : true,
+		allowPositionals : true
+	});
 
-		printSuccess(`Patch has checksum ${checksum} and is valid.`);
-	}
-	catch (error)
+	if (values.help)
 	{
-		printError(error);
+		terminal.out(manual);
+
+		return 0;
 	}
+
+	const [patch] = positionals;
+
+	const {
+		checksum
+	} = parse(
+		await readBinaryFile(patch)
+	);
+
+	terminal.log(`Patch has checksum ${checksum} and is valid.`);
 }

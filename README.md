@@ -121,10 +121,10 @@ The four action types are:
 This module is available through the Node Package Manager (NPM):
 
 ``` bash
-npm install bps
+npm install -g bps
 ```
 
-**Please Note:** Versions of Node lower than v18.0.0 are not supported.
+**Please Note:** Versions of Node lower than v26.0.0 are not supported.
 
 ## CLI tool
 
@@ -136,21 +136,21 @@ Usage: bps [options] [command]
 A tool for creating and applying BPS patches.
 
 Options:
-  -V, --version                      output the version number
+  -v, --version                      output the version number
   -h, --help                         display help for command
 
 Commands:
   verify <patch>                     verifies a patch file
   apply <patch> <source> <output>    applies a patch to a file
-  create <source> <target> <output>  creates a patch from a source and a desired target.
-  help [command]                     display help for command
+  create <source> <target> <output>  creates a patch from a source and a desired
+                                     target.
 ```
 
 ## Development
 
 ### Building
 
-You can build UMD and ESM versions of this package that are minified:
+Run the following command to build the minified ESM library, CommonJS library, and CLI with esbuild:
 
 ``` bash
 npm run build
@@ -164,7 +164,7 @@ This package also has a robust test suite:
 npm test
 ```
 
-This includes a code quality check using ESLint. Please refer to the `eslint.config.js` file to familiar yourself with the rules.
+This includes a code quality powered by Oxlint.
 
 ## License
 

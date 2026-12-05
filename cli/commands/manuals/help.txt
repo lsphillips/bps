@@ -1,0 +1,13 @@
+Usage: bps [options] [command]
+
+A tool for creating and applying BPS patches.
+
+Options:
+  -v, --version                      output the version number
+  -h, --help                         display help for command
+
+Commands:
+  verify <patch>                     verifies a patch file
+  apply <patch> <source> <output>    applies a patch to a file
+  create <source> <target> <output>  creates a patch from a source and a desired
+                                     target.
