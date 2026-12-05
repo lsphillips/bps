@@ -7,8 +7,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 ### Changed
 
 - Updated the minimum required Node.js version to `26`.
-- Rewritten the CLI where `crc-32` is now the only runtime dependency.
-- For the CLI, the short version flag changed from `-V` to `-v`; `--version` still works.
+- Rewrote the CLI, leaving `crc-32` as the only runtime dependency and resulting in the following user experience changes:
+  - The short version flag changed from `-V` to `-v`; `--version` still works.
+  - The `bps help [command]` subcommand no longer exists. Use `bps --help` for general help or `bps <command> --help` for help with a specific command.
 
 ### Fixed
 
